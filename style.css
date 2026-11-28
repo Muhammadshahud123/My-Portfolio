@@ -5,7 +5,7 @@
 
 :root {
   --bg: #0a1128;
-  --bg-alt: #0d1633;
+  --bg-alt: #727272;
   --surface: #111b3b;
   --surface-2: #17234a;
   --border: rgba(148, 163, 255, 0.16);
@@ -212,8 +212,20 @@ a:hover { color: #9db3ff; }
 }
 .timeline-date { display: block; font-size: .8rem; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
 
-.cert-list li { display: flex; gap: .75rem; padding: .5rem 0; }
-.cert-list i { color: var(--accent); }
+.cert-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; padding: .6rem 0; }
+.cert-list li > i { color: var(--accent); }
+.cert-text { flex: 1 1 14rem; min-width: 0; }
+.cert-link {
+  display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+  padding: .2rem .75rem; font-size: .8rem; font-weight: 500;
+  color: var(--text); border: 1px solid rgba(108,140,255,.45); border-radius: 999px;
+  transition: background .2s, border-color .2s;
+}
+.cert-link:hover { color: #fff; background: rgba(108,140,255,.18); border-color: var(--accent); }
+/* On narrow phones the View button drops under the text, lined up with it */
+@media (max-width: 575.98px) {
+  .cert-link { margin-left: calc(1em + .75rem); }
+}
 
 /* ---------- Contact ---------- */
 .contact-list li { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
